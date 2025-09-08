@@ -19,10 +19,9 @@ environments:
  default:
   values:
   - asraHelmRegistry: {{ env "ASRA_HELM_REG" | default "hclcr.io" }}
-    asraHelmRepo: hcl_asra/{{ env "ASRA_HELM_REPO" | default "appscan360/asra-k8s-helm-packages" }}/asra
+    asraHelmRepo: hcl_asra/{{ env "ASRA_HELM_REPO" | default "appscan360/as360-k8s-helm-packages" }}/asra
     asraImageRegistry: {{ env "ASRA_IMAGE_REG" | default "hclcr.io" }}
-    asraImageRepo: {{ env "ASRA_IMAGE_REPO" | default "appscan360/asra-k8s-docker-images" }}/asra
-
+    asraImageRepo: {{ env "ASRA_IMAGE_REPO" | default "appscan360/as360-k8s-docker-images" }}/asra-img
 
 ---
 
@@ -44,7 +43,7 @@ releases:
 - name: asra
   namespace: hcl-appscan-asra
   chart: {{ .Values.asraHelmRepo }}
-  version: 2.8.0-168GA
+  version: 2.9.0-170GA
   values:
   - image:
      registry: {{ .Values.asraImageRegistry }}

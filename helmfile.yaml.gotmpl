@@ -14,9 +14,13 @@
 #         Value: The designated registry docker config file, encoded in Base64
 #       2. Verify an already configured docker config file is residing under the home folder of the user (e.g., ~/.docker/config.json)
 #   (*) Uninstall: helmfile destroy
+#   includeSCA=true helmfile sync for including sca for installation
+#   includeSCA=true helmfile destroy for including sca for destory
 #
-
 helmfiles:
-  - path: ./helm.d/helmfile-ASCP.yaml
-  - path: ./helm.d/helmfile-ASRA.yaml
-
+  - path: ./helm.d/helmfile-Warning.yaml.gotmpl
+  - path: ./helm.d/helmfile-ASCP.yaml.gotmpl
+  - path: ./helm.d/helmfile-ASRA.yaml.gotmpl
+{{- if eq (env "includeSCA") "true" }}
+  - path: ./helm.d/helmfile-SCA.yaml.gotmpl
+{{- end }}
