@@ -66,6 +66,7 @@ repositories:
 
 {{- $helmRepoRegistry := default "" -}}
 {{- $helmRepoContext := default "" -}}
+{{- $encryptionKey := randAlphaNum 32 -}}
 
 {{- if hasKey .Values.global "helm" }}
   {{- $helmRepoRegistry = .Values.global.helm.package.registry | default $helmRepoRegistry -}}
@@ -294,7 +295,7 @@ releases:
         keda:
           enabled: {{ .Values.environment.autoscaling | default "false"}}
         scaservicesecretexternal:
-          EncryptionConfiguration__EncryptionKey: ""
+          EncryptionConfiguration__EncryptionKey: {{ $encryptionKey | quote }} 
         scaserviceenv:
           TelemetryConfiguration__Enabled: {{ $openTelemetryEnable }}
           LoggingConfiguration__EnableOtlpLogging: {{ $openTelemetryEnableLogs }}
@@ -348,7 +349,7 @@ releases:
           enabled: false
         ascpNamespace: '{{ .Namespace | default .Values.environment.ascpNamespace }}'
         scaservicesecretexternal:
-          EncryptionConfiguration__EncryptionKey: ""
+          EncryptionConfiguration__EncryptionKey: {{ $encryptionKey | quote }}
         keda:
           enabled: {{ .Values.environment.autoscaling | default "false"}}
         scaserviceenv:
